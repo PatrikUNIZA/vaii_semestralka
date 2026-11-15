@@ -29,6 +29,7 @@
             <a href="<?= $link->url('home.index') ?>">Domov</a>
             <a href="<?= $link->url('schedule.index') ?>">Úprava rozvrhu</a>
             <a href="<?= $link->url('course.index') ?>">Predmety</a>
+            <a href="<?= $link->url('slot.index') ?>">Termíny</a>
         </nav>
         <div class="user-info">
             <span>Meno Priezvisko</span>
