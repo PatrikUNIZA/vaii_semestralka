@@ -271,14 +271,18 @@ body {
 
 .schedule-table {
     width: 100%;
-    height: 100%;
+    height: max(100%, 348px);
     min-width: 1100px;
     table-layout: fixed;
     border-collapse: collapse;
 }
 
-.schedule-table tr {
-    height: calc(100% / 6);
+.schedule-table thead tr {
+    height: 48px;
+}
+
+.schedule-table tbody tr {
+    height: calc((100% - 48px) / 5);
 }
 
 .schedule-table th,
@@ -290,11 +294,24 @@ body {
     overflow: hidden;
 }
 
+.schedule-table td {
+    position: relative;
+}
+
+.schedule-table td>.course-block,
+.schedule-table td>.block-stack {
+    position: absolute;
+    inset: 0.2rem;
+    width: auto;
+    height: auto;
+}
+
 .schedule-table th {
     background-color: var(--light-bg);
     font-weight: 600;
     font-size: 0.75rem;
-    height: 35px;
+    height: 48px;
+    padding: 0 0.2rem;
     text-align: center;
 }
 
@@ -629,4 +646,75 @@ body {
 .form-actions {
     display: flex;
     gap: 0.5rem;
+}
+
+.schedule-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.schedule-status {
+    color: var(--green-border);
+}
+
+.schedule-status.error {
+    color: var(--red-border);
+    font-weight: 600;
+}
+
+.block-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.block-stack .course-block {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    width: 100%;
+    font-size: 0.8rem;
+}
+
+.filter-select {
+    flex: 1;
+    padding: 0.3rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.slot-count,
+.slot-empty {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
+.course-card.added {
+    border-color: var(--green-border);
+    background-color: var(--green-bg);
+}
+
+.course-card.conflict {
+    border-color: var(--red-border);
+}
+
+.conflict-note {
+    font-size: 0.7rem;
+    color: var(--red-border);
+    margin-bottom: 0.3rem;
+}
+
+.conflict-note:empty {
+    display: none;
 }
